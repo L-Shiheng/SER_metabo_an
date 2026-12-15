@@ -5,17 +5,40 @@ from sklearn.linear_model import LogisticRegression
 from scipy.stats import chi2
 
 def update_layout_square(fig, title, xlab, ylab):
-    """统一将散点图布局设置为出版级正方形白底黑框样式"""
+    """统一将散点图布局设置为出版级正方形白底黑框样式（显式保留右边距，防止 Streamlit 裁切右侧框线）"""
     fig.update_layout(
         template="simple_white",
         width=600,
         height=600,
+        margin=dict(l=75, r=45, t=65, b=65),
         title={'text': title, 'y': 0.95, 'x': 0.5, 'xanchor': 'center', 'yanchor': 'top'},
         xaxis_title=xlab,
         yaxis_title=ylab,
-        xaxis=dict(mirror=True, ticks='outside', showline=True, linecolor='black'),
-        yaxis=dict(mirror=True, ticks='outside', showline=True, linecolor='black'),
-        legend=dict(yanchor="top", y=0.99, xanchor="right", x=0.99, bgcolor="rgba(255,255,255,0.8)")
+        xaxis=dict(
+            mirror=True,
+            ticks='outside',
+            showline=True,
+            linecolor='black',
+            linewidth=1.5,
+            automargin=True
+        ),
+        yaxis=dict(
+            mirror=True,
+            ticks='outside',
+            showline=True,
+            linecolor='black',
+            linewidth=1.5,
+            automargin=True
+        ),
+        legend=dict(
+            yanchor="top",
+            y=0.98,
+            xanchor="right",
+            x=0.98,
+            bgcolor="rgba(255,255,255,0.85)",
+            bordercolor="rgba(0,0,0,0.15)",
+            borderwidth=1
+        )
     )
     return fig
 
